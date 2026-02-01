@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Heart Rate Limits</title>
+</head>
+<body>
+
+  <h2>Heart Rate Limits Calculator</h2>
+
+  <label>Age:</label>
+  <input type="text" id="ageInput">
+  <button onclick="calculate()">Calculate</button>
+
+  <p>Lower limit: <span id="lower">0</span></p>
+  <p>Upper limit: <span id="upper">0</span></p>
+
+  <script>
+    function calculate() {
+      const age = parseFloat(document.getElementById("ageInput").value);
+
+      let lower = 0;
+      let upper = 0;
+
+      if (!isNaN(age)) {
+        lower = (220 - age) * 0.65;
+        upper = (220 - age) * 0.85;
+      }
+
+      document.getElementById("lower").innerText = lower.toFixed(0);
+      document.getElementById("upper").innerText = upper.toFixed(0);
+    }
+  </script>
+
+</body>
+</html>
